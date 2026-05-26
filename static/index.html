@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COG · VISÃO GERAL SI — ENERGIMP</title>
+<link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <span class="overlay-text" id="overlay-text">CARREGANDO DADOS DO BANCO...</span>
+  <div class="error-box hidden" id="error-box">
+    <span id="error-msg"></span>
+    <button class="retry-btn" onclick="loadData(true)">↺ TENTAR NOVAMENTE</button>
+  </div>
+</div>
+<header>
+  <div class="header-brand">
+    <img src="/static/assets/logo-energimp.png" alt="ENERGIMP" class="header-logo">
+    <div class="header-divider"></div>
+    <div>
+      <div class="header-title-row">
+        <span class="logo-badge">COG</span>
+        <span class="logo-title">VISÃO GERAL <span class="header-accent-dot">·</span> SOLICITAÇÕES DE INTERVENÇÃO</span>
+      </div>
+      <div class="logo-sub">CENTRO DE OPERAÇÕES DA GERAÇÃO — ENERGIMP</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div id="refresh-info"><span id="last-update">AGUARDANDO...</span><span id="next-refresh"></span></div><button id="refresh-btn" onclick="loadData(true)" title="Forçar atualização">↺ ATUALIZAR</button><span class="live-dot">AO VIVO</span>
+    <div id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div class="kpi-strip" id="kpi-strip"></div>
+<div class="complexo-strip" id="complexo-strip">
+  <div class="complexo-card active" data-complexo="all" onclick="setComplexo('all',this)">
+    <span class="cx-label cx-label--muted">TODOS OS COMPLEXOS</span>
+    <span class="cx-count" id="cx-all-count"></span>
+    <div class="cx-bar"><div class="cx-bar-fill" style="width:100%"></div></div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <span class="tb-label">FILTRAR</span>
+  <button class="filter-btn active" data-filter="all" onclick="toggleFilter('all',this,event)">TODOS</button>
+  <button class="filter-btn" data-filter="execucao" onclick="toggleFilter('execucao',this,event)">EM EXECUÇÃO</button>
+  <button class="filter-btn" data-filter="preop" onclick="toggleFilter('preop',this,event)">PRÉ-OPERAÇÃO</button>
+  <button class="filter-btn" data-filter="analise" onclick="toggleFilter('analise',this,event)">EM ANÁLISE</button>
+  <button class="filter-btn" data-filter="com-doc" onclick="toggleFilter('com-doc',this,event)">COM DOC</button>
+  <button class="filter-btn" data-filter="sem-doc" onclick="toggleFilter('sem-doc',this,event)">SEM DOC</button>
+  <button class="filter-btn" data-filter="agente" onclick="toggleFilter('agente',this,event)">AGENTE EXTERNO</button>
+  <button class="filter-btn" data-filter="vencida" onclick="toggleFilter('vencida',this,event)">⚠ PRAZO VENCIDO</button>
+  <span class="ctrl-hint">✦ CTRL+CLIQUE = múltiplos filtros</span>
+  <div class="spacer"></div>
+  <input id="search-box" type="text" placeholder="BUSCAR SI / DESCRIÇÃO / EQUIPAMENTO..." oninput="doSearch(this.value)">
+</div>
+
+<div class="board-wrap">
+  <div class="board-title" id="board-title">SOLICITAÇÕES DE INTERVENÇÃO — PAINEL ATIVO</div>
+  <table class="departures-board">
+    <thead><tr>
+      <th onclick="sortBy('n')">Nº SI <span class="sort-icon" id="si-n">⇅</span></th>
+      <th onclick="sortBy('desc')">DESCRIÇÃO <span class="sort-icon" id="si-desc">⇅</span></th>
+      <th onclick="sortBy('complexo')">COMPLEXO <span class="sort-icon" id="si-complexo">⇅</span></th>
+      <th onclick="sortBy('equip')">EQUIPAMENTO <span class="sort-icon" id="si-equip">⇅</span></th>
+      <th onclick="sortBy('st')">STATUS <span class="sort-icon" id="si-st">⇅</span></th>
+      <th onclick="sortBy('fase')">FASE <span class="sort-icon" id="si-fase">⇅</span></th>
+      <th onclick="sortBy('c')">COMPLEXIDADE <span class="sort-icon" id="si-c">⇅</span></th>
+      <th onclick="sortBy('doc')">DOC <span class="sort-icon" id="si-doc">⇅</span></th>
+      <th onclick="sortBy('agente')">AGENTE EXT. <span class="sort-icon" id="si-agente">⇅</span></th>
+      <th onclick="sortBy('d')">INÍCIO <span class="sort-icon" id="si-d">⇅</span></th>
+      <th onclick="sortBy('f')">FIM <span class="sort-icon" id="si-f">⇅</span></th>
+      <th onclick="sortBy('prog')">PROGRESSO <span class="sort-icon" id="si-prog">⇅</span></th>
+    </tr></thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  <div class="empty-state" id="empty-state">[ SEM REGISTROS CORRESPONDENTES ]</div>
+</div>
+
+<footer><span>FONTE DOS DADOS: Equipament - EQM</span></footer>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
