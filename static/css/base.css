@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap');
-
 *,
 *::before,
 *::after {
@@ -9,31 +7,18 @@
 }
 
 body {
-  background: var(--color-bg-base);
-  color: var(--color-text);
-  font-family: var(--font-ui);
+  background: var(--eg-bg);
+  color: var(--eg-text);
+  font-family: var(--eg-font);
+  font-size: 14px;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.04) 2px,
-    rgba(0, 0, 0, 0.04) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 192, 142, 0.5); }
-  50%       { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0, 192, 142, 0); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
 }
 
 @keyframes spin {
@@ -45,22 +30,18 @@ body::before {
   to   { opacity: 1; }
 }
 
-@keyframes rowPulse {
-  0%, 100% { background: transparent; }
-  50%       { background: rgba(208, 2, 27, 0.07); }
-}
-
 ::-webkit-scrollbar       { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--color-bg-base); }
-::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+::-webkit-scrollbar-track { background: var(--eg-bg); }
+::-webkit-scrollbar-thumb { background: var(--eg-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--eg-brand-soft); }
 
-/* Focus visible (a11y) */
 :focus { outline: none; }
 :focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--eg-focus-ring);
 }
+
+.hidden { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

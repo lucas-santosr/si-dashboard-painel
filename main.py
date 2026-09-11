@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
 from config import config
-from db import fetch_sis, get_cache_status
+from db import fetch_sis, get_cache_status, get_si_history
 
 logging.basicConfig(
     level=logging.INFO,
@@ -74,19 +74,34 @@ async def _auto_refresh():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Iniciando SI Dashboard...")
-    try:
-        result = await asyncio.to_thread(fetch_sis, True)
-        logger.info(f"Pronto — {result['count']} SIs carregadas.")
-    except Exception as e:
-        logger.warning(f"Não foi possível carregar dados na inicialização: {e}")
-    await asyncio.sleep(0.5)
+
+    async def _warm_cache():
+        try:
+            result = await asyncio.to_thread(fetch_sis, True)
+            logger.info(f"Pronto — {result['count']} SIs carregadas.")
+        except Exception as e:
+            logger.warning(f"Não foi possível carregar dados na inicialização: {e}")
+
+    # Não bloqueia o bind HTTP — aquece o cache em paralelo
+    warm_task = asyncio.create_task(_warm_cache())
+    await asyncio.sleep(0.2)
     await asyncio.to_thread(_open_browser_once)
-    task = asyncio.create_task(_auto_refresh())
+    refresh_task = asyncio.create_task(_auto_refresh())
     yield
-    task.cancel()
+    refresh_task.cancel()
+    warm_task.cancel()
 
 
 app = FastAPI(title="SI Dashboard", lifespan=lifespan, docs_url=None, redoc_url=None)
+
+
+@app.middleware("http")
+async def cache_static(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=300"
+    return response
+
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
@@ -102,6 +117,15 @@ async def get_sis(force: bool = False):
         return await asyncio.to_thread(fetch_sis, force)
     except Exception:
         raise HTTPException(status_code=503, detail="Banco indisponível.")
+
+
+@app.get("/api/sis/{cod_si}/historico")
+async def get_sis_historico(cod_si: int):
+    try:
+        rows = await asyncio.to_thread(get_si_history, cod_si)
+        return {"cod_si": cod_si, "count": len(rows), "data": rows}
+    except Exception:
+        raise HTTPException(status_code=503, detail="Histórico indisponível.")
 
 
 @app.get("/api/health")

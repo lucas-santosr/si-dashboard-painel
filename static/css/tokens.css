@@ -1,41 +1,101 @@
 /**
- * ENERGIMP Design System — tokens oficiais.
+ * ENERGIMP COG — brand tokens (--eg-*).
+ * Source: .cursor/skills/using-ui-stack-dashboards-energimp/design-tokens.md
  */
 :root {
-  /* ── Brand ── */
-  --color-primary:   #3E5285;
-  --color-secondary: #749DD2;
+  /* Surfaces */
+  --eg-bg: #0b0e14;
+  --eg-surface: #12161e;
+  --eg-surface-raised: #181d27;
+  --eg-border: #1e293b;
+  --eg-border-subtle: #151a24;
 
-  /* ── Semantic ── */
-  --color-success: #00C08E;
-  --color-warning: #F5A623;
-  --color-error:   #D0021B;
+  /* Brand (logo) */
+  --eg-brand: #2b4290;
+  --eg-brand-soft: #3d5aad;
+  --eg-sky: #6dbceb;
+  --eg-accent: #00d084;
 
-  /* ── Backgrounds ── */
-  --color-bg-base:     #0B0E14;
-  --color-bg-surface:  #161B26;
-  --color-bg-elevated: #1E2533;
-  --color-border:      #2A3241;
+  /* Semantic status */
+  --eg-success: #4ade80;
+  --eg-success-muted: rgba(74, 222, 128, 0.12);
+  --eg-warning: #fbbf24;
+  --eg-warning-muted: rgba(251, 191, 36, 0.12);
+  --eg-danger: #ef4444;
+  --eg-danger-muted: rgba(239, 68, 68, 0.16);
+  --eg-info: #60a5fa;
+  --eg-info-muted: rgba(96, 165, 250, 0.12);
+  --eg-risk: #f97316;
+  --eg-risk-muted: rgba(249, 115, 22, 0.16);
 
-  /* ── Text ── */
-  --color-text:       #D1D5DB;
-  --color-text-muted: #9CA3AF;
+  /* Text */
+  --eg-text: #ffffff;
+  --eg-text-secondary: #e2e8f0;
+  --eg-text-muted: #94a3b8;
 
-  /* ── Typography ── */
-  --font-ui:   'Inter', system-ui, sans-serif;
-  --font-data: 'Roboto Mono', ui-monospace, monospace;
+  /* Typography */
+  --eg-font: "Segoe UI", system-ui, sans-serif;
+  --eg-tracking-label: 0.06em;
 
-  /* ── Layout ── */
-  --radius-sm:      4px;
-  --radius-md:      8px;
-  --radius-lg:      12px;
-  --card-padding:   24px;
-  --spacing-panel:  16px;
-  --shadow-card:    none;
+  /* Shape & spacing */
+  --eg-radius: 6px;
+  --eg-radius-sm: 4px;
+  --eg-space-1: 4px;
+  --eg-space-2: 8px;
+  --eg-space-3: 16px;
+  --eg-space-4: 24px;
+  --eg-space-5: 32px;
 
-  /* ── Motion ── */
+  /* Focus */
+  --eg-focus-ring: 0 0 0 2px var(--eg-bg), 0 0 0 4px var(--eg-sky);
+
+  /* Compat aliases */
+  --bg-app: var(--eg-bg);
+  --bg-surface: var(--eg-surface);
+  --bg-card: var(--eg-surface);
+  --bg-row: var(--eg-surface-raised);
+  --bg-input: var(--eg-surface-raised);
+  --border: var(--eg-border);
+  --border-muted: var(--eg-border-subtle);
+  --text-primary: var(--eg-text);
+  --text-secondary: var(--eg-text-secondary);
+  --text-muted: var(--eg-text-muted);
+  --status-run: var(--eg-success);
+  --status-info: var(--eg-info);
+  --status-med: var(--eg-warning);
+  --status-warn: var(--eg-warning);
+  --status-crit: var(--eg-danger);
+  --fill-run: var(--eg-success-muted);
+  --fill-info: var(--eg-info-muted);
+  --fill-med: var(--eg-warning-muted);
+  --fill-warn: var(--eg-warning-muted);
+  --fill-crit: var(--eg-danger-muted);
+  --font-ui: var(--eg-font);
+  --font-data: var(--eg-font);
+  --radius-sm: var(--eg-radius-sm);
+  --radius-md: var(--eg-radius);
+  --card-padding: 14px 16px;
+  --spacing-panel: var(--eg-space-3);
+  --shadow-card: none;
   --transition-fast: 150ms ease;
 
-  /* ── Primary RGB (hover/tint) ── */
-  --color-primary-rgb: 62, 82, 133;
+  /* Complexo accents (brand-derived) */
+  --cx-djs: var(--eg-sky);
+  --cx-mor: var(--eg-warning);
+  --cx-ppg: var(--eg-accent);
+  --cx-qxd: var(--eg-brand-soft);
+  --cx-agd: var(--eg-success);
+
+  --color-bg-base: var(--eg-bg);
+  --color-bg-surface: var(--eg-surface);
+  --color-bg-elevated: var(--eg-surface-raised);
+  --color-border: var(--eg-border);
+  --color-text: var(--eg-text);
+  --color-text-muted: var(--eg-text-muted);
+  --color-success: var(--eg-success);
+  --color-warning: var(--eg-warning);
+  --color-error: var(--eg-danger);
+  --color-primary: var(--eg-brand);
+  --color-secondary: var(--eg-sky);
+  --color-primary-rgb: 43, 66, 144;
 }
